@@ -1,0 +1,145 @@
+
+
+.khu_vuc_thu_cung {
+    padding: 60px 5%;
+    background: #fff8ef;
+    font-family: "Times New Roman", serif;
+    scroll-margin-top: 100px;
+}
+
+.tieu_de_thu_cung {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.tieu_de_thu_cung span {
+    color: #d98632;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.tieu_de_thu_cung h2 {
+    font-size: 38px;
+    color: #38291f;
+    margin: 15px 0;
+}
+
+.tieu_de_thu_cung p {
+    font-size: 18px;
+    color: #897565;
+}
+
+.danh_sach_thu_cung {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.the_thu_cung {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #efdfcc;
+    border-radius: 20px;
+    padding: 15px;
+    text-align: center;
+    text-decoration: none;
+    color: #38291f;
+    overflow: hidden;
+    box-shadow: 0 5px 15px #00000008;
+    transition: all 0.3s ease;
+}
+
+.khung_anh_thu_cung {
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #fff0dc;
+}
+
+.the_thu_cung img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.the_thu_cung h3 {
+    font-size: 24px;
+    margin: 18px 0 10px;
+    color: #38291f;
+}
+
+.the_thu_cung p {
+    color: #897565;
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.nut_kham_pha {
+    display: inline-block;
+    margin-top: auto;
+    padding: 12px 22px;
+    background: #fff0dc;
+    color: #bd7026;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+
+
+.the_thu_cung:hover {
+    transform: translateY(-10px);
+    border-color: #f39632;
+    box-shadow: 0 15px 30px #c58c5030;
+}
+
+.the_thu_cung:hover img {
+    transform: scale(1.08);
+}
+
+.the_thu_cung:hover .nut_kham_pha {
+    background: #f39632;
+    color: white;
+}
+
+
+@media (max-width: 1100px) {
+    .danh_sach_thu_cung {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .danh_sach_thu_cung {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .khung_anh_thu_cung {
+        height: 150px;
+    }
+
+    .the_thu_cung h3 {
+        font-size: 20px;
+    }
+
+    .tieu_de_thu_cung h2 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 350px) {
+    .danh_sach_thu_cung {
+        grid-template-columns: 1fr;
+    }
+}

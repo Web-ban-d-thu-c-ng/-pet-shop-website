@@ -1,0 +1,136 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Times New Roman", serif;
+    background: #fcf6ed;
+    color: #302820;
+}
+
+.thanh_cua_hang {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+    background: white;
+    box-shadow: 0 3px 15px #00000008;
+}
+
+.ten_cua_hang {
+    font-size: 30px;
+    font-weight: bold;
+    color: #d98228;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.khung_cua_hang {
+    max-width: 1300px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.tieu_de_cua_hang {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.tieu_de_cua_hang h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.tieu_de_cua_hang p {
+    color: #887565;
+    font-size: 18px;
+}
+
+.luoi_san_pham {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.the_san_pham {
+    background: white;
+    border: 1px solid #eee2d4;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.the_san_pham:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px #b77b2820;
+}
+
+.anh_san_pham {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    padding: 15px;
+    background: #fff;
+}
+
+.thong_tin_san_pham {
+    padding: 20px;
+}
+
+.thong_tin_san_pham h3 {
+    font-size: 21px;
+    margin: 0 0 10px;
+}
+
+.thong_tin_san_pham p {
+    color: #887565;
+    min-height: 40px;
+}
+
+.gia_san_pham {
+    color: #df8125;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.nut_mua_hang {
+    display: inline-block;
+    padding: 13px 20px;
+    background: #f39632;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-family: "Times New Roman", serif;
+    font-size: 17px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.the_san_pham .nut_mua_hang {
+    width: 100%;
+}
+
+.nut_mua_hang:hover {
+    background: #d97b1e;
+}
+
+@media (max-width: 900px) {
+    .luoi_san_pham {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .luoi_san_pham {
+        grid-template-columns: 1fr;
+    }
+
+    .ten_cua_hang {
+        font-size: 20px;
+    }
+}
