@@ -240,6 +240,17 @@ $danh_sach_thu_cung = [
 
     </div>
 
+    <?php if ($da_dang_nhap): ?>
+
+        <div class="muc_menu">
+            <a href="/petshop/giao_dien_chinh/don_hang.php"
+                class="nut_don_hang_menu">
+                📦 Đơn hàng
+            </a>
+        </div>
+
+    <?php endif; ?>
+
 </nav>
 
 
