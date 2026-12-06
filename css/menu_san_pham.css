@@ -1,0 +1,165 @@
+
+/* MENU DANH MUC - PET PLANET */
+
+.menu_danh_muc_sp {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #efdfcc;
+    border-radius: 18px;
+    padding: 22px;
+    font-family: "Times New Roman", serif;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.menu_danh_muc_sp h2 {
+    font-size: 25px;
+    color: #ce812e;
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #efdfcc;
+}
+
+/* TAT CA SAN PHAM */
+
+.menu_danh_muc_sp .tat_ca_san_pham {
+    display: block;
+    background: #f39632;
+    color: white;
+    padding: 16px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.menu_danh_muc_sp .tat_ca_san_pham.dang_chon {
+    background: #f39632;
+    color: white;
+}
+
+/* NHOM THU CUNG */
+
+.menu_danh_muc_sp .nhom_danh_muc {
+    margin-bottom: 10px;
+    border: none;
+    padding: 0;
+}
+
+.menu_danh_muc_sp .ten_nhom_danh_muc {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    list-style: none;
+
+    padding: 17px 14px;
+    background: #faf8f4;
+    border: 1px solid #f0e6da;
+    border-radius: 10px;
+
+    font-size: 19px;
+    font-weight: bold;
+    color: #493426;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+/* BO TAM GIAC DEN MAC DINH */
+
+.ten_nhom_danh_muc::-webkit-details-marker {
+    display: none;
+}
+
+.ten_nhom_danh_muc::marker {
+    content: "";
+}
+
+/* MUI TEN */
+
+.mui_ten_danh_muc {
+    display: block;
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid #ce812e;
+    border-bottom: 2px solid #ce812e;
+    transform: rotate(45deg);
+    margin-right: 5px;
+    transition: 0.25s;
+}
+
+/* HIEU UNG MO MENU */
+
+.menu_danh_muc_sp .ten_nhom_danh_muc:hover,
+.menu_danh_muc_sp .nhom_danh_muc[open]
+> .ten_nhom_danh_muc {
+    background: #fff0dc;
+    border-color: #f39632;
+    color: #ce812e;
+}
+
+.nhom_danh_muc[open] .mui_ten_danh_muc {
+    transform: rotate(225deg);
+}
+
+/* DANH MUC CON */
+
+.menu_danh_muc_sp .danh_muc_cap_con {
+    margin: 8px 0 12px 16px;
+    padding: 4px 0 4px 10px;
+    border-left: 2px solid #f3d6b5;
+}
+
+.menu_danh_muc_sp .danh_muc_cap_con a {
+    display: block;
+    position: relative;
+
+    padding: 12px 12px 12px 20px;
+    margin: 4px 0;
+
+    font-size: 17px;
+    font-weight: normal;
+    color: #60452f;
+    text-decoration: none;
+    border-radius: 8px;
+
+    transition: 0.25s;
+}
+
+.danh_muc_cap_con a::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    background: #d99b58;
+    border-radius: 50%;
+    transform: translateY(-50%);
+}
+
+.menu_danh_muc_sp .danh_muc_cap_con a:hover,
+.menu_danh_muc_sp .danh_muc_cap_con a.dang_chon {
+    background: #fff0dc;
+    color: #ce812e;
+    padding-left: 25px;
+}
+
+/* THANH CUON */
+
+.menu_danh_muc_sp::-webkit-scrollbar {
+    width: 5px;
+}
+
+.menu_danh_muc_sp::-webkit-scrollbar-thumb {
+    background: #e6c19a;
+    border-radius: 10px;
+}
+
+@media (max-width: 750px) {
+    .menu_danh_muc_sp {
+        max-height: none;
+    }
+}

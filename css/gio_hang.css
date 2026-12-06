@@ -1,136 +1,471 @@
 
+/* DINH DANG CHUNG */
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
+    background: #fcf7ef;
+    color: #38291f;
     font-family: "Times New Roman", serif;
-    background: #fcf6ed;
-    color: #302820;
 }
 
-.thanh_cua_hang {
+button, input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    accent-color: #d98228;
+    cursor: pointer;
+}
+
+/* DAU TRANG */
+
+.dau_trang_gio_hang {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 20px 6%;
     background: white;
-    box-shadow: 0 3px 15px #00000008;
+    border-bottom: 1px solid #efdfcc;
 }
 
-.ten_cua_hang {
-    font-size: 30px;
+.logo_gio_hang {
+    font-size: 29px;
     font-weight: bold;
-    color: #d98228;
+    color: #38291f;
     text-decoration: none;
-    letter-spacing: 2px;
 }
 
-.khung_cua_hang {
-    max-width: 1300px;
-    margin: auto;
-    padding: 40px 20px;
+.logo_gio_hang span {
+    color: #d98228;
 }
 
-.tieu_de_cua_hang {
-    text-align: center;
-    margin-bottom: 40px;
+.dau_trang_gio_hang nav {
+    display: flex;
+    gap: 30px;
 }
 
-.tieu_de_cua_hang h1 {
-    font-size: 40px;
-    margin-bottom: 10px;
-}
-
-.tieu_de_cua_hang p {
-    color: #887565;
+.dau_trang_gio_hang nav a {
+    color: #38291f;
+    text-decoration: none;
     font-size: 18px;
 }
 
-.luoi_san_pham {
+.dau_trang_gio_hang nav a:hover {
+    color: #d98228;
+}
+
+/* BANNER GIO HANG */
+
+.banner_gio_hang {
+    background: linear-gradient(
+        120deg,
+        #241b16,
+        #503a2a
+    );
+    color: #fff4e6;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.banner_gio_hang span {
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: #e5b47c;
+}
+
+.banner_gio_hang h1 {
+    font-size: 42px;
+    font-weight: normal;
+    margin: 12px 0;
+}
+
+.banner_gio_hang p {
+    font-size: 17px;
+    margin: 10px 0;
+}
+
+/* BO CUC GIO HANG */
+
+.khung_gio_hang {
+    max-width: 1500px;
+    margin: auto;
+    padding: 35px 4%;
+    min-height: 450px;
+}
+
+.bo_cuc_gio_hang {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) 370px;
     gap: 25px;
+    align-items: start;
 }
 
-.the_san_pham {
+.danh_sach_gio_hang {
     background: white;
-    border: 1px solid #eee2d4;
-    border-radius: 18px;
-    overflow: hidden;
-    transition: 0.3s;
-}
-
-.the_san_pham:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 12px 30px #b77b2820;
-}
-
-.anh_san_pham {
-    width: 100%;
-    height: 230px;
-    object-fit: contain;
-    padding: 15px;
-    background: #fff;
-}
-
-.thong_tin_san_pham {
+    border: 1px solid #e8d9c8;
+    border-radius: 15px;
     padding: 20px;
 }
 
-.thong_tin_san_pham h3 {
-    font-size: 21px;
+.thanh_chon_gio_hang {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #efdfcc;
+    padding-bottom: 18px;
+}
+
+.thanh_chon_gio_hang label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* TUNG SAN PHAM */
+
+.dong_gio_hang {
+    display: grid;
+    grid-template-columns: 22px 105px minmax(0, 1fr) 115px;
+    align-items: center;
+    gap: 18px;
+    padding: 25px 0;
+    border-bottom: 1px solid #efdfcc;
+}
+
+.anh_gio_hang {
+    width: 105px;
+    height: 105px;
+    background: #fff8ed;
+    border-radius: 10px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+}
+
+.anh_gio_hang img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.anh_gio_hang span {
+    font-size: 35px;
+}
+
+.thong_tin_gio_hang h3 {
+    font-size: 20px;
     margin: 0 0 10px;
 }
 
-.thong_tin_san_pham p {
-    color: #887565;
-    min-height: 40px;
-}
-
-.gia_san_pham {
-    color: #df8125;
-    font-size: 25px;
+.don_gia {
+    color: #d98228;
+    font-size: 19px;
     font-weight: bold;
-    margin: 15px 0;
+    margin: 10px 0;
 }
 
-.nut_mua_hang {
-    display: inline-block;
-    padding: 13px 20px;
-    background: #f39632;
+/* TANG GIAM SO LUONG */
+
+.bo_dem_so_luong {
+    display: inline-flex;
+    border: 1px solid #e8d9c8;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.bo_dem_so_luong button {
+    width: 35px;
+    height: 35px;
+    border: none;
+    background: #fff8ed;
+    color: #60452f;
+    font-size: 21px;
+}
+
+.bo_dem_so_luong button:hover {
+    background: #d98228;
+    color: white;
+}
+
+.so_luong {
+    width: 48px;
+    border: none;
+    border-left: 1px solid #e8d9c8;
+    border-right: 1px solid #e8d9c8;
+    text-align: center;
+    font-size: 16px;
+    appearance: textfield;
+}
+
+.so_luong::-webkit-inner-spin-button {
+    appearance: none;
+}
+
+.thanh_tien_gio_hang {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+.thanh_tien {
+    color: #d98228;
+    font-size: 19px;
+}
+
+.nut_xoa {
+    border: none;
+    background: transparent;
+    color: #b64b3d;
+    font-size: 15px;
+}
+
+.nut_xoa:hover {
+    text-decoration: underline;
+}
+
+/* TOM TAT DON HANG */
+
+.cot_thanh_toan {
+    position: sticky;
+    top: 20px;
+}
+
+.tom_tat_don_hang {
+    background: white;
+    border: 1px solid #e8d9c8;
+    border-radius: 15px;
+    padding: 23px;
+}
+
+.tom_tat_don_hang h2 {
+    margin: 0 0 25px;
+    font-size: 25px;
+}
+
+.dong_tinh_tien {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 18px 0;
+    font-size: 16px;
+}
+
+#tien_giam {
+    color: #278347;
+}
+
+.tom_tat_don_hang hr {
+    border: none;
+    border-top: 1px solid #e8d9c8;
+}
+
+.tong_thanh_toan {
+    align-items: center;
+    font-size: 20px;
+}
+
+#tong_tien {
+    color: #d98228;
+    font-size: 27px;
+}
+
+#nut_dat_hang,
+.nut_mua_sam {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: #d98228;
     color: white;
     border: none;
-    border-radius: 9px;
-    font-family: "Times New Roman", serif;
-    font-size: 17px;
+    border-radius: 8px;
+    font-size: 18px;
     font-weight: bold;
+    text-align: center;
     text-decoration: none;
-    cursor: pointer;
-    transition: 0.3s;
 }
 
-.the_san_pham .nut_mua_hang {
-    width: 100%;
+#nut_dat_hang:hover,
+.nut_mua_sam:hover {
+    background: #b96b20;
 }
 
-.nut_mua_hang:hover {
-    background: #d97b1e;
+#nut_dat_hang:disabled {
+    background: #c7bdb2;
+    cursor: not-allowed;
 }
 
-@media (max-width: 900px) {
-    .luoi_san_pham {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+.tiep_tuc_mua_sam {
+    display: inline-block;
+    color: #b96b20;
+    text-decoration: none;
+    margin-top: 25px;
 }
 
-@media (max-width: 480px) {
-    .luoi_san_pham {
+/* GIO HANG TRONG */
+
+.gio_hang_trong {
+    text-align: center;
+    background: white;
+    border: 1px dashed #d9c4ad;
+    border-radius: 18px;
+    padding: 60px 20px;
+}
+
+.gio_hang_trong > span {
+    font-size: 65px;
+}
+
+.gio_hang_trong h2 {
+    font-size: 30px;
+}
+
+.gio_hang_trong p {
+    color: #897565;
+    font-size: 18px;
+}
+
+.gio_hang_trong .nut_mua_sam {
+    width: fit-content;
+    margin: 25px auto 0;
+}
+
+/* CHAN TRANG */
+
+.chan_trang_gio_hang {
+    background: #38291f;
+    color: #f5e8d8;
+    text-align: center;
+    padding: 15px 20px;
+}
+
+.chan_trang_gio_hang h2 {
+    color: #ffbd78;
+    font-size: 22px;
+    margin: 0 0 6px;
+}
+
+.chan_trang_gio_hang p {
+    font-size: 14px;
+    margin: 4px 0;
+}
+
+/* TUONG THICH DIEN THOAI */
+
+@media (max-width: 1050px) {
+
+    .bo_cuc_gio_hang {
         grid-template-columns: 1fr;
     }
 
-    .ten_cua_hang {
-        font-size: 20px;
+    .cot_thanh_toan {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .dau_trang_gio_hang {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .dau_trang_gio_hang nav {
+        gap: 15px;
+    }
+
+    .banner_gio_hang h1 {
+        font-size: 30px;
+    }
+
+    .dong_gio_hang {
+        grid-template-columns: 20px 65px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .anh_gio_hang {
+        width: 65px;
+        height: 75px;
+    }
+
+    .thanh_tien_gio_hang {
+        grid-column: 3;
+    }
+
+    .thong_tin_gio_hang h3 {
+        font-size: 17px;
+    }
+}
+.tien_trinh_mua_hang {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 750px;
+    margin: 0 auto 35px;
+    gap: 18px;
+}
+
+.buoc_mua_hang {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #a69b90;
+    white-space: nowrap;
+    font-size: 17px;
+}
+
+.buoc_mua_hang span {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #d9cfc3;
+    border-radius: 50%;
+    font-size: 14px;
+}
+
+.buoc_mua_hang.dang_thuc_hien {
+    color: #b17c45;
+    font-weight: bold;
+}
+
+.dang_thuc_hien span {
+    background: #30231c;
+    color: white;
+    border-color: #30231c;
+}
+
+.duong_tien_trinh {
+    flex: 1;
+    height: 1px;
+    background: #d9cfc3;
+}
+
+@media (max-width: 600px) {
+    .tien_trinh_mua_hang {
+        gap: 7px;
+    }
+
+    .buoc_mua_hang {
+        font-size: 12px;
+        gap: 5px;
+    }
+
+    .buoc_mua_hang span {
+        width: 26px;
+        height: 26px;
+        font-size: 11px;
     }
 }

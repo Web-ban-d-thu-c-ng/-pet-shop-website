@@ -10,7 +10,9 @@ body {
     font-family: "Times New Roman", serif;
 }
 
-/* THANH ĐIỀU HƯỚNG */
+/* ==============================
+   THANH DIEU HUONG
+============================== */
 
 .dau_trang_san_pham {
     display: flex;
@@ -48,6 +50,10 @@ body {
     font-weight: bold;
 }
 
+.dau_trang_san_pham nav a:hover {
+    color: #e58a30;
+}
+
 .dau_trang_san_pham nav .nut_gio_hang_sp {
     background: #f39632;
     color: white;
@@ -55,7 +61,9 @@ body {
     border-radius: 25px;
 }
 
-/* BANNER */
+/* ==============================
+   BANNER SAN PHAM
+============================== */
 
 .banner_san_pham {
     padding: 55px 20px;
@@ -83,7 +91,9 @@ body {
     color: #897565;
 }
 
-/* KHUNG NỘI DUNG */
+/* ==============================
+   KHUNG NOI DUNG
+============================== */
 
 .khung_trang_san_pham {
     max-width: 1500px;
@@ -91,47 +101,91 @@ body {
     padding: 35px 25px;
 }
 
-/* THANH CHỌN LOÀI THÚ CƯNG */
+/* ==============================
+   THANH CHON THU CUNG
+============================== */
 
 .thanh_loai_thu_cung {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 18px;
+    width: 100%;
     margin-bottom: 35px;
 }
 
-.thanh_loai_thu_cung a {
+.thanh_loai_thu_cung > a {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
+    min-width: 0;
+    height: 180px;
+    gap: 12px;
+    padding: 12px;
+    overflow: hidden;
     background: white;
     color: #493426;
-    padding: 20px 10px;
     border: 1px solid #efdfcc;
     border-radius: 15px;
     text-decoration: none;
     font-size: 20px;
     font-weight: bold;
-    transition: 0.3s;
+    transition: 0.3s ease;
 }
 
-.thanh_loai_thu_cung a span {
-    font-size: 38px;
+/* CO DINH KICH THUOC HINH ANH */
+
+.thanh_loai_thu_cung > a > img.anh_loai_thu_cung {
+    display: block;
+    position: static;
+    width: 110px;
+    height: 110px;
+    max-width: 100%;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #fff0dc;
+    margin: 0;
+    transition: transform 0.3s ease;
 }
 
-.thanh_loai_thu_cung a:hover {
+/* BIEU TUONG TAT CA */
+
+.bieu_tuong_tat_ca {
+    display: grid;
+    place-items: center;
+    width: 110px;
+    height: 110px;
+    max-width: 100%;
+    flex-shrink: 0;
+    background: #fff8ef;
+    border: 3px solid #fff0dc;
+    border-radius: 50%;
+    font-size: 42px;
+}
+
+/* HIEU UNG DI CHUOT */
+
+.thanh_loai_thu_cung > a:hover {
     transform: translateY(-5px);
     border-color: #f39632;
+    background: #fff8ef;
+    box-shadow: 0 8px 20px #d99b5825;
 }
 
-.thanh_loai_thu_cung a.dang_chon {
-    background: #f39632;
-    color: white;
+.thanh_loai_thu_cung > a:hover img {
+    transform: scale(1.06);
+}
+
+.thanh_loai_thu_cung > a.dang_chon {
+    background: #fff0dc;
+    color: #ce812e;
     border-color: #f39632;
 }
 
-/* BỐ CỤC HAI CỘT */
+/* ==============================
+   BO CUC HAI COT
+============================== */
 
 .bo_cuc_san_pham {
     display: grid;
@@ -140,15 +194,25 @@ body {
     align-items: start;
 }
 
-/* DANH MỤC BÊN TRÁI */
+.noi_dung_san_pham {
+    min-width: 0;
+}
+
+/* ==============================
+   MENU DANH MUC BEN TRAI
+============================== */
 
 .menu_danh_muc_sp {
     background: white;
     border: 1px solid #efdfcc;
-    border-radius: 16px;
+    border-radius: 18px;
     padding: 20px;
     position: sticky;
     top: 20px;
+    max-height: 85vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #e8bb87 transparent;
 }
 
 .menu_danh_muc_sp h2 {
@@ -177,7 +241,86 @@ body {
     font-weight: bold;
 }
 
-/* DANH SÁCH SẢN PHẨM */
+.menu_danh_muc_sp .tat_ca_san_pham {
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+/* NHOM DANH MUC */
+
+.nhom_danh_muc {
+    margin-bottom: 8px;
+}
+
+.ten_nhom_danh_muc {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 12px;
+    background: #faf8f4;
+    border: 1px solid #f0e6da;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #493426;
+    cursor: pointer;
+    list-style: none;
+    transition: 0.25s;
+}
+
+.ten_nhom_danh_muc::-webkit-details-marker {
+    display: none;
+}
+
+.ten_nhom_danh_muc::marker {
+    content: "";
+}
+
+.ten_nhom_danh_muc:hover,
+.nhom_danh_muc[open] > summary {
+    background: #fff0dc;
+    color: #ce812e;
+    border-color: #f39632;
+}
+
+/* MUI TEN DANH MUC */
+
+.mui_ten_danh_muc {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-right: 2px solid #ce812e;
+    border-bottom: 2px solid #ce812e;
+    transform: rotate(45deg);
+    transition: 0.25s;
+}
+
+.nhom_danh_muc[open] .mui_ten_danh_muc {
+    transform: rotate(225deg);
+}
+
+/* DANH MUC CON */
+
+.danh_muc_cap_con {
+    margin: 8px 0 8px 12px;
+    padding-left: 8px;
+    border-left: 2px solid #f3d6b5;
+}
+
+.menu_danh_muc_sp .danh_muc_cap_con a {
+    display: block;
+    font-size: 17px;
+    padding: 10px;
+}
+
+.menu_danh_muc_sp .danh_muc_cap_con a:hover {
+    padding-left: 15px;
+}
+
+/* ==============================
+   DANH SACH SAN PHAM
+============================== */
 
 .tieu_de_danh_sach {
     margin-bottom: 25px;
@@ -215,7 +358,7 @@ body {
     border-color: #f39632;
 }
 
-/* HÌNH ẢNH */
+/* HINH ANH SAN PHAM */
 
 .khung_anh_san_pham {
     position: relative;
@@ -248,7 +391,7 @@ body {
     transform: scale(1.06);
 }
 
-/* THÔNG TIN SẢN PHẨM */
+/* THONG TIN SAN PHAM */
 
 .chi_tiet_san_pham {
     display: flex;
@@ -286,6 +429,8 @@ body {
     margin-bottom: 18px;
 }
 
+/* NUT THEM GIO HANG */
+
 .nut_them_gio_hang {
     width: 100%;
     padding: 13px 10px;
@@ -304,7 +449,7 @@ body {
     background: #d97b1e;
 }
 
-/* DANH MỤC CHƯA CÓ SẢN PHẨM */
+/* DANH MUC CHUA CO SAN PHAM */
 
 .san_pham_trong {
     background: white;
@@ -338,7 +483,9 @@ body {
     margin-top: 15px;
 }
 
-/* CHÂN TRANG */
+/* ==============================
+   CHAN TRANG
+============================== */
 
 .chan_trang_san_pham {
     background: #38291f;
@@ -350,11 +497,19 @@ body {
 
 .chan_trang_san_pham h2 {
     color: #ffbd78;
+    margin: 0 0 10px;
 }
 
-/* RESPONSIVE */
+.chan_trang_san_pham p {
+    margin: 5px 0;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
 
 @media (max-width: 1100px) {
+
     .luoi_san_pham_moi {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -364,10 +519,14 @@ body {
     }
 }
 
-@media (max-width: 750px) {
+@media (max-width: 1000px) {
+
     .thanh_loai_thu_cung {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+}
+
+@media (max-width: 750px) {
 
     .bo_cuc_san_pham {
         grid-template-columns: 1fr;
@@ -375,10 +534,7 @@ body {
 
     .menu_danh_muc_sp {
         position: static;
-    }
-
-    .menu_danh_muc_sp a {
-        display: inline-block;
+        max-height: none;
     }
 
     .banner_san_pham h1 {
@@ -386,7 +542,24 @@ body {
     }
 }
 
-@media (max-width: 450px) {
+@media (max-width: 500px) {
+
+    .thanh_loai_thu_cung {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .thanh_loai_thu_cung > a {
+        height: 145px;
+        font-size: 18px;
+    }
+
+    .thanh_loai_thu_cung > a > img.anh_loai_thu_cung,
+    .bieu_tuong_tat_ca {
+        width: 80px;
+        height: 80px;
+    }
+
     .luoi_san_pham_moi {
         grid-template-columns: 1fr;
     }
