@@ -378,6 +378,48 @@ document.getElementById(
     }
 
 });
+<div class="activity-box">
+
+    <h2>
+        Hoạt động gần đây
+    </h2>
+
+    <div class="activity-item">
+
+        Có
+        <strong>
+            <?= $tong_don_hang ?>
+        </strong>
+
+        đơn hàng trong hệ thống
+
+    </div>
+
+    <div class="activity-item">
+
+        Kho hiện đang có
+
+        <strong>
+            <?= number_format($tong_ton_kho) ?>
+        </strong>
+
+        sản phẩm tồn
+
+    </div>
+
+    <div class="activity-item">
+
+        Có
+
+        <strong>
+            <?= $san_pham_sap_het ?>
+        </strong>
+
+        sản phẩm cần nhập thêm
+
+    </div>
+
+</div>
 
 </script>
 

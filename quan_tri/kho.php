@@ -3,115 +3,238 @@
 require_once '../cau_hinh/ham_chung.php';
 require_once '../cau_hinh/ket_noi.php';
 
-$stmt = $ket_noi->query("
+$danh_sach = $ket_noi->query("
+
 SELECT
 
-k.ma_kho,
-k.so_luong_ton,
+k.Ma_Kho,
+k.So_Luong_Ton,
 
-sp.Ten_San_Pham
+sp.Ten_San_Pham,
+sp.Gia_Ban
 
 FROM KHO k
 
-JOIN SAN_PHAM sp
-ON sp.Ma_San_Pham =
-k.ma_san_pham
+INNER JOIN SAN_PHAM sp
+ON k.Ma_San_Pham = sp.Ma_San_Pham
 
 ORDER BY
 sp.Ten_San_Pham
-");
 
-$danh_sach = $stmt->fetchAll();
+")->fetchAll();
 
 ?>
 
 <!DOCTYPE html>
-
-<html>
+<html lang="vi">
 
 <head>
 
-<link rel="stylesheet"
+<meta charset="UTF-8">
+
+<title>
+Kho hàng
+</title>
+
+<link
+rel="stylesheet"
 href="../css/admin.css">
 
 </head>
 
 <body>
 
-<h2>Quản lý Kho</h2>
+<div class="wrapper">
 
-<table>
+    <!-- MENU -->
 
-<tr>
+    <div class="menu">
 
-<th>Sản phẩm</th>
+        <div class="menu-box">
 
-<th>Tồn kho</th>
+            <div class="menu-title">
 
-<th>Trạng thái</th>
+                Danh mục
 
-<th>Thao tác</th>
+            </div>
 
-</tr>
+            <a href="dashboard.php">
 
-<?php foreach($danh_sach as $dong): ?>
+                Dashboard
 
-<tr>
+            </a>
 
-<td>
+            <a href="san_pham.php">
 
-<?= htmlspecialchars(
-$dong['Ten_San_Pham']
-) ?>
+                Sản phẩm
 
-</td>
+            </a>
 
-<td>
+            <a class="active"
+               href="kho.php">
 
-<?= $dong['so_luong_ton'] ?>
+                Kho hàng
 
-</td>
+            </a>
 
-<td>
+            <a href="nhap_kho.php">
 
-<?php
+                Nhập kho
 
-if($dong['so_luong_ton'] == 0)
-{
-    echo "Hết hàng";
-}
-elseif($dong['so_luong_ton'] < 10)
-{
-    echo "Sắp hết";
-}
-else
-{
-    echo "Còn hàng";
-}
+            </a>
 
-?>
+            <a href="xuat_kho.php">
 
-</td>
+                Xuất kho
 
-<td>
+            </a>
 
-<a href="nhap_kho.php?id=<?= $dong['ma_kho'] ?>">
-Nhập
-</a>
+            <a href="giao_dich_kho.php">
 
-|
+                Giao dịch kho
 
-<a href="xuat_kho.php?id=<?= $dong['ma_kho'] ?>">
-Xuất
-</a>
+            </a>
 
-</td>
+        </div>
 
-</tr>
+    </div>
 
-<?php endforeach; ?>
+    <!-- CONTENT -->
 
-</table>
+    <div class="content">
+
+        <div class="page-title">
+
+            <h1>
+
+                Quản lý kho hàng
+
+            </h1>
+
+            <p>
+
+                Theo dõi tình trạng tồn kho sản phẩm
+
+            </p>
+
+        </div>
+
+        <div class="table-box">
+
+            <table>
+
+                <thead>
+
+                <tr>
+
+                    <th>
+                        Sản phẩm
+                    </th>
+
+                    <th>
+                        Giá bán
+                    </th>
+
+                    <th>
+                        Tồn kho
+                    </th>
+
+                    <th>
+                        Trạng thái
+                    </th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <?php foreach(
+                    $danh_sach as $sp
+                ): ?>
+
+                <tr>
+
+                    <td>
+
+                        <?= htmlspecialchars(
+                        $sp['Ten_San_Pham']
+                        ) ?>
+
+                    </td>
+
+                    <td>
+
+                        <?= number_format(
+                        $sp['Gia_Ban']
+                        ) ?>
+
+                        đ
+
+                    </td>
+
+                    <td>
+
+                        <?= $sp[
+                        'So_Luong_Ton'
+                        ] ?>
+
+                    </td>
+
+                    <td>
+
+                    <?php
+
+                    if(
+                    $sp['So_Luong_Ton']
+                    == 0
+                    ){
+
+                        echo
+                        '<span class="badge het-hang">
+                        Hết hàng
+                        </span>';
+
+                    }
+
+                    elseif(
+                    $sp['So_Luong_Ton']
+                    < 10
+                    ){
+
+                        echo
+                        '<span class="badge sap-het">
+                        Sắp hết
+                        </span>';
+
+                    }
+
+                    else{
+
+                        echo
+                        '<span class="badge con-hang">
+                        Còn hàng
+                        </span>';
+
+                    }
+
+                    ?>
+
+                    </td>
+
+                </tr>
+
+                <?php endforeach; ?>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
 
 </body>
 
