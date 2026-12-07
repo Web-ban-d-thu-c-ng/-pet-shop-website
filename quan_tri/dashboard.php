@@ -12,32 +12,34 @@ if (!isset($_SESSION['nguoi_dung'])) {
     exit;
 }
 
-/* =======================
-   THỐNG KÊ
-======================= */
+/* THỐNG KÊ */
 
-$tong_san_pham = $ket_noi
+$tong_san_pham =
+$ket_noi
 ->query("
 SELECT COUNT(*)
 FROM SAN_PHAM
 ")
 ->fetchColumn();
 
-$tong_danh_muc = $ket_noi
+$tong_danh_muc =
+$ket_noi
 ->query("
 SELECT COUNT(*)
 FROM DANH_MUC
 ")
 ->fetchColumn();
 
-$tong_don_hang = $ket_noi
+$tong_don_hang =
+$ket_noi
 ->query("
 SELECT COUNT(*)
 FROM DON_HANG
 ")
 ->fetchColumn();
 
-$tong_khach_hang = $ket_noi
+$tong_khach_hang =
+$ket_noi
 ->query("
 SELECT COUNT(*)
 FROM NGUOI_DUNG
@@ -45,7 +47,8 @@ WHERE Vai_Tro='KhachHang'
 ")
 ->fetchColumn();
 
-$tong_ton_kho = $ket_noi
+$tong_ton_kho =
+$ket_noi
 ->query("
 SELECT IFNULL(
 SUM(So_Luong_Ton),0
@@ -54,7 +57,8 @@ FROM KHO
 ")
 ->fetchColumn();
 
-$sap_het_hang = $ket_noi
+$san_pham_sap_het =
+$ket_noi
 ->query("
 SELECT COUNT(*)
 FROM KHO
@@ -62,23 +66,40 @@ WHERE So_Luong_Ton < 10
 ")
 ->fetchColumn();
 
-/* =======================
-   SẢN PHẨM MỚI
-======================= */
+/* BIỂU ĐỒ DOANH THU */
 
-$danh_sach_moi = $ket_noi
+$du_lieu_bieu_do =
+$ket_noi
 ->query("
 SELECT
-Ten_San_Pham,
-Gia_Ban
 
-FROM SAN_PHAM
+MONTH(Ngay_Dat) thang,
 
-ORDER BY Ma_San_Pham DESC
+SUM(Tong_Tien) doanh_thu
 
-LIMIT 5
+FROM DON_HANG
+
+GROUP BY MONTH(Ngay_Dat)
+
+ORDER BY MONTH(Ngay_Dat)
+
 ")
 ->fetchAll();
+
+$labels = [];
+$data = [];
+
+foreach(
+$du_lieu_bieu_do
+as $item
+){
+
+    $labels[] =
+    "Tháng " . $item['thang'];
+
+    $data[] =
+    (float)$item['doanh_thu'];
+}
 
 ?>
 
@@ -91,15 +112,19 @@ LIMIT 5
 
 <meta
 name="viewport"
-content="width=device-width,initial-scale=1">
+content="width=device-width, initial-scale=1.0">
 
 <title>
-Trang quản trị
+Dashboard
 </title>
 
 <link
 rel="stylesheet"
 href="../css/admin.css">
+
+<script
+src="https://cdn.jsdelivr.net/npm/chart.js">
+</script>
 
 </head>
 
@@ -122,62 +147,44 @@ href="../css/admin.css">
             <a
             href="dashboard.php"
             class="active">
-
                 Dashboard
-
             </a>
 
             <a href="san_pham.php">
-
-                Danh sách sản phẩm
-
+                Sản phẩm
             </a>
 
             <a href="danh_muc.php">
-
-                Danh mục sản phẩm
-
+                Danh mục
             </a>
 
             <a href="kho.php">
-
                 Kho hàng
-
             </a>
 
             <a href="nhap_kho.php">
-
                 Nhập kho
-
             </a>
 
             <a href="xuat_kho.php">
-
                 Xuất kho
-
             </a>
 
             <a href="giao_dich_kho.php">
-
                 Giao dịch kho
-
             </a>
 
             <a href="don_hang.php">
-
                 Đơn hàng
-
             </a>
 
             <a href="../giao_dien_chinh/trang_chu.php">
-
-                Quay về trang chủ
-
+                Trang chủ website
             </a>
 
             <form
-                method="POST"
-                action="../xu_ly/dang_xuat.php">
+                action="../xu_ly/dang_xuat.php"
+                method="POST">
 
                 <input
                     type="hidden"
@@ -214,13 +221,11 @@ href="../css/admin.css">
 
             <p>
 
-                Chào mừng đến hệ thống quản lý PET PLANET
+                Tổng quan hệ thống PET PLANET
 
             </p>
 
         </div>
-
-        <!-- THỐNG KÊ -->
 
         <div class="cards">
 
@@ -272,24 +277,14 @@ href="../css/admin.css">
 
             </div>
 
-        </div>
-
-        <!-- THẺ PHỤ -->
-
-        <div class="cards-bottom">
-
             <div class="card">
 
                 <h3>
-
-                    Tổng tồn kho
-
+                    Tồn kho
                 </h3>
 
                 <h2>
-
                     <?= $tong_ton_kho ?>
-
                 </h2>
 
             </div>
@@ -297,121 +292,94 @@ href="../css/admin.css">
             <div class="card">
 
                 <h3>
-
-                    Sản phẩm sắp hết
-
+                    Sắp hết hàng
                 </h3>
 
                 <h2>
-
-                    <?= $sap_het_hang ?>
-
+                    <?= $san_pham_sap_het ?>
                 </h2>
 
             </div>
 
         </div>
 
-        <!-- SẢN PHẨM MỚI -->
+        <!-- BIỂU ĐỒ -->
 
-        <div class="table-box">
+        <div class="chart-box">
 
             <h2>
 
-                Sản phẩm mới nhất
+                Doanh thu theo tháng
 
             </h2>
 
-            <table>
+            <canvas
+                id="doanhThuChart">
 
-                <thead>
-
-                    <tr>
-
-                        <th>
-                            Tên sản phẩm
-                        </th>
-
-                        <th>
-                            Giá bán
-                        </th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                <?php
-                foreach(
-                $danh_sach_moi
-                as $sp
-                ):
-                ?>
-
-                <tr>
-
-                    <td>
-
-                        <?= htmlspecialchars(
-                        $sp['Ten_San_Pham']
-                        ) ?>
-
-                    </td>
-
-                    <td>
-
-                        <?= number_format(
-                        $sp['Gia_Ban']
-                        ) ?>
-
-                        đ
-
-                    </td>
-
-                </tr>
-
-                <?php endforeach; ?>
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-        <!-- TRUY CẬP NHANH -->
-
-        <div class="quick-actions">
-
-            <a href="kho.php">
-
-                Quản lý kho
-
-            </a>
-
-            <a href="nhap_kho.php">
-
-                Nhập kho
-
-            </a>
-
-            <a href="xuat_kho.php">
-
-                Xuất kho
-
-            </a>
-
-            <a href="don_hang.php">
-
-                Đơn hàng
-
-            </a>
+            </canvas>
 
         </div>
 
     </div>
 
 </div>
+
+<script>
+
+new Chart(
+document.getElementById(
+'doanhThuChart'
+),
+{
+    type:'bar',
+
+    data:{
+
+        labels:
+        <?= json_encode(
+        $labels
+        ) ?>,
+
+        datasets:[
+        {
+
+            label:
+            'Doanh thu',
+
+            data:
+            <?= json_encode(
+            $data
+            ) ?>,
+
+            backgroundColor:
+            '#d4903f'
+
+        }
+        ]
+
+    },
+
+    options:{
+
+        indexAxis:'y',
+
+        responsive:true,
+
+        plugins:{
+
+            legend:{
+
+                display:false
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
 
 </body>
 
