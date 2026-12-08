@@ -1,0 +1,389 @@
+
+/* ========================================
+   QUAN LY SAN PHAM - PET PLANET
+======================================== */
+
+.sp_tieu_de {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.sp_tieu_de h1 {
+    font-family: "Times New Roman", serif;
+    font-size: 32px;
+    color: #493326;
+    margin: 0 0 10px;
+}
+
+.sp_tieu_de p {
+    color: #897d72;
+    margin: 0;
+}
+
+/* NUT BAM */
+
+.sp_nut {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.sp_nut_chinh {
+    background: #ae7846;
+    color: white;
+}
+
+.sp_nut_chinh:hover {
+    background: #8d5c32;
+}
+
+.sp_nut_phu {
+    background: #fff;
+    color: #795c43;
+    border-color: #e5d9ca;
+}
+
+.sp_nut_phu:hover {
+    background: #f5eee5;
+}
+
+/* THONG KE */
+
+.sp_thong_ke {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.sp_the {
+    padding: 25px;
+    border-radius: 14px;
+    background: white;
+    border: 1px solid #ebe3d8;
+    box-shadow: 0 4px 15px #49332606;
+}
+
+.sp_the > svg {
+    color: #b47d48;
+    width: 27px;
+    height: 27px;
+}
+
+.sp_the p {
+    color: #897d72;
+    margin: 15px 0 8px;
+}
+
+.sp_the h2 {
+    font-size: 32px;
+    color: #493326;
+    margin: 0;
+}
+
+/* KHUNG NOI DUNG */
+
+.sp_khung {
+    background: white;
+    padding: 25px;
+    border: 1px solid #ebe3d8;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px #49332605;
+}
+
+.sp_dau_form {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.sp_dau_form h2 {
+    font-size: 20px;
+    color: #493326;
+    margin: 0;
+}
+
+.sp_dau_form span {
+    font-size: 12px;
+    color: #897d72;
+}
+
+/* FORM THEM SUA */
+
+.sp_luoi_form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.sp_nhom_nhap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sp_nhom_nhap label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #493326;
+}
+
+.sp_nhom_nhap input,
+.sp_nhom_nhap select,
+.sp_nhom_nhap textarea,
+.sp_bo_loc input,
+.sp_bo_loc select {
+    width: 100%;
+    padding: 13px 14px;
+    background: #fdfbf8;
+    border: 1px solid #e6ddd1;
+    border-radius: 8px;
+    outline: none;
+    color: #493326;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.sp_nhom_nhap input:focus,
+.sp_nhom_nhap select:focus,
+.sp_nhom_nhap textarea:focus,
+.sp_bo_loc input:focus {
+    border-color: #b47d48;
+    box-shadow: 0 0 0 3px #b47d4815;
+}
+
+.sp_nhom_nhap textarea {
+    resize: vertical;
+}
+
+.sp_nhom_nhap small {
+    color: #897d72;
+}
+
+.sp_toan_dong {
+    grid-column: 1 / -1;
+}
+
+.sp_checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+    color: #493326;
+}
+
+.sp_checkbox input {
+    accent-color: #ae7846;
+    width: 17px;
+    height: 17px;
+}
+
+.sp_cuoi_form {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #ebe3d8;
+}
+
+.sp_anh_xem_truoc {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    border: 1px solid #ebe3d8;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+/* TIM KIEM VA LOC */
+
+.sp_bo_loc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.sp_bo_loc input {
+    flex: 2;
+    min-width: 180px;
+}
+
+.sp_bo_loc select {
+    flex: 1;
+    min-width: 150px;
+}
+
+/* BANG SAN PHAM */
+
+.sp_anh {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    border-radius: 9px;
+    background: #f8f4ef;
+    border: 1px solid #ebe3d8;
+    padding: 4px;
+}
+
+.sp_ten {
+    font-weight: 600;
+    white-space: normal;
+    min-width: 160px;
+    max-width: 260px;
+    line-height: 1.6;
+}
+
+.sp_gia {
+    font-weight: 600;
+    color: #ae7846;
+}
+
+.sp_trang_thai {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.sp_trang_thai.hoat_dong {
+    background: #e7f3e9;
+    color: #387448;
+}
+
+.sp_trang_thai.da_an {
+    background: #f0ebe5;
+    color: #827568;
+}
+
+/* NUT SUA XOA */
+
+.sp_thao_tac {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.sp_nut_sua,
+.sp_nut_xoa,
+.sp_nut_khoi_phuc {
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.sp_nut_sua {
+    background: #f8ecdc;
+    color: #ae7846;
+}
+
+.sp_nut_xoa {
+    background: #fceae7;
+    color: #b85d50;
+}
+
+.sp_nut_khoi_phuc {
+    background: #e7f3e9;
+    color: #387448;
+}
+
+.sp_nut_sua:hover,
+.sp_nut_xoa:hover,
+.sp_nut_khoi_phuc:hover {
+    filter: brightness(0.93);
+}
+
+.sp_thao_tac svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* THONG BAO */
+
+.sp_thong_bao {
+    padding: 15px 20px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.sp_thong_bao.thanh_cong {
+    background: #e8f4e9;
+    color: #387448;
+    border: 1px solid #cbe5d0;
+}
+
+.sp_thong_bao.bao_loi {
+    background: #fceae7;
+    color: #a7463a;
+    border: 1px solid #f2cfc8;
+}
+
+.sp_trong {
+    text-align: center;
+    color: #897d72;
+    padding: 30px !important;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+
+    .sp_tieu_de {
+        flex-wrap: wrap;
+    }
+
+    .sp_khung {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .sp_thong_ke {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .sp_luoi_form {
+        grid-template-columns: 1fr;
+    }
+
+    .sp_tieu_de h1 {
+        font-size: 26px;
+    }
+
+    .sp_bo_loc {
+        flex-direction: column;
+    }
+
+    .sp_bo_loc input,
+    .sp_bo_loc select {
+        width: 100%;
+    }
+
+    .sp_cuoi_form {
+        flex-wrap: wrap;
+    }
+}

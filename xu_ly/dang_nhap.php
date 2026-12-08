@@ -83,9 +83,32 @@ $_SESSION['ma_bao_mat'] = bin2hex(
     random_bytes(32)
 );
 
-// Chuyển về trang chủ sau khi đăng nhập thành công
-header("Location: /petshop/giao_dien_chinh/trang_chu.php");
+
+$vai_tro = strtolower(
+    trim($_SESSION['nguoi_dung']['vai_tro'] ?? '')
+);
+
+if (isset($_SESSION['nguoi_dung'])) {
+
+    $vai_tro = strtolower(
+        trim($_SESSION['nguoi_dung']['vai_tro'] ?? '')
+    );
+
+    if (in_array($vai_tro, ['admin', 'quantri'], true)) {
+
+        header("Location: /petshop/quan_tri/trang_chu.php");
+
+    } else {
+
+        header("Location: /petshop/giao_dien_chinh/trang_chu.php");
+
+    }
+
+    exit;
+}
+
 exit;
+
 
             }
 

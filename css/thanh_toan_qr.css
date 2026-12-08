@@ -1,0 +1,120 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f7f3eb;
+    color: #38291f;
+    font-family: "Times New Roman", serif;
+}
+
+.dau_trang_qr {
+    background: linear-gradient(120deg, #241b16, #503a2a);
+    text-align: center;
+    padding: 25px;
+    color: #e5b77d;
+}
+
+.dau_trang_qr h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.dau_trang_qr p {
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.khung_thanh_toan {
+    max-width: 580px;
+    margin: 35px auto;
+    padding: 35px;
+    background: white;
+    border: 1px solid #e8dfd1;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 15px 45px #38291f0d;
+}
+
+.nhan_trang_thai {
+    display: inline-block;
+    background: #fff1dc;
+    color: #a36b30;
+    padding: 9px 18px;
+    border-radius: 30px;
+}
+
+.khung_thanh_toan h2 {
+    font-size: 30px;
+    font-weight: normal;
+}
+
+.so_tien {
+    font-size: 42px;
+    font-weight: bold;
+    color: #b07b40;
+    margin: 15px 0 25px;
+}
+
+.khung_ma_qr {
+    width: 240px;
+    min-height: 240px;
+    margin: 20px auto;
+    padding: 25px;
+    border: 1px solid #e5d8c7;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.khung_ma_qr img {
+    width: 100%;
+    display: block;
+}
+
+.thong_tin_giao_dich {
+    background: #faf7f1;
+    padding: 10px 20px;
+    border-radius: 12px;
+}
+
+.thong_tin_giao_dich div {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid #e8dfd1;
+}
+
+.thong_tin_giao_dich div:last-child {
+    border-bottom: none;
+}
+
+#trang_thai_thanh_toan {
+    color: #b07b40;
+    padding: 15px;
+    font-weight: bold;
+}
+
+.nut_quay_lai {
+    display: block;
+    background: #38291f;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.nut_quay_lai:hover {
+    background: #b07b40;
+}
+
+@media (max-width: 600px) {
+    .khung_thanh_toan {
+        margin: 20px 12px;
+        padding: 20px;
+    }
+}

@@ -1,0 +1,331 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #faf6ef;
+    color: #38291f;
+    font-family: "Times New Roman", serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, textarea {
+    font-family: inherit;
+}
+
+/* HEADER */
+
+.dau_trang {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 23px 6%;
+    background: white;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #c98940;
+}
+
+.dau_trang nav {
+    display: flex;
+    gap: 30px;
+    font-size: 18px;
+}
+
+.dau_trang nav a:hover {
+    color: #c98940;
+}
+
+/* BANNER */
+
+.banner_thanh_toan {
+    text-align: center;
+    padding: 35px 20px;
+    background: linear-gradient(
+        120deg, #241b16, #503a2a
+    );
+    color: #fff5e8;
+}
+
+.banner_thanh_toan small {
+    letter-spacing: 4px;
+    color: #d8ae7c;
+}
+
+.banner_thanh_toan h1 {
+    font-size: 43px;
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+.banner_thanh_toan p {
+    margin: 0;
+    font-size: 18px;
+}
+
+/* TIEN TRINH */
+
+.tien_trinh {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 35px 15px;
+    color: #a99a89;
+}
+
+.tien_trinh i {
+    width: 100px;
+    height: 1px;
+    background: #d9cabb;
+}
+
+.da_xong {
+    color: #a87845;
+}
+
+.dang_thuc_hien {
+    color: #38291f;
+    font-weight: bold;
+}
+
+/* BO CUC */
+
+.bo_cuc_thanh_toan {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr)
+                           minmax(0, 1fr);
+    gap: 30px;
+    max-width: 1450px;
+    margin: auto;
+    padding: 0 5% 50px;
+    align-items: start;
+}
+
+.the_thanh_toan {
+    background: white;
+    border: 1px solid #e6dbce;
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 30px rgba(56,41,31,.04);
+}
+
+.so_muc {
+    color: #b18a58;
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+.the_thanh_toan h2 {
+    font-size: 28px;
+    font-weight: normal;
+    margin: 12px 0 25px;
+}
+
+/* THONG TIN NHAN HANG */
+
+.the_thanh_toan label {
+    display: block;
+    font-size: 16px;
+    margin: 16px 0 8px;
+}
+
+.the_thanh_toan input:not([type="radio"]),
+.the_thanh_toan textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dfd2c3;
+    border-radius: 7px;
+    background: #fdfbf8;
+    font-size: 16px;
+    outline: none;
+}
+
+.the_thanh_toan input:focus,
+.the_thanh_toan textarea:focus {
+    border-color: #c98940;
+}
+
+.hai_cot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+/* PHUONG THUC THANH TOAN */
+
+.the_thanh_toan .phuong_thuc {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid #e5d9ca;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.phuong_thuc:has(input:checked) {
+    background: #fbf2e5;
+    border-color: #c98940;
+}
+
+.phuong_thuc input {
+    accent-color: #c98940;
+    width: 18px;
+    height: 18px;
+}
+
+.phuong_thuc strong {
+    font-size: 18px;
+}
+
+.phuong_thuc p {
+    color: #897565;
+    font-size: 14px;
+    margin: 7px 0 0;
+}
+
+/* TOM TAT DON HANG */
+
+.tom_tat {
+    position: sticky;
+    top: 20px;
+}
+
+.san_pham_thanh_toan {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #eee5da;
+}
+
+.san_pham_thanh_toan p {
+    color: #897565;
+    margin: 8px 0 0;
+    font-size: 14px;
+}
+
+.dong_tien {
+    display: flex;
+    justify-content: space-between;
+    margin: 22px 0;
+}
+
+.dong_tien span {
+    color: #897565;
+}
+
+.tien_giam {
+    color: #278347;
+}
+
+.tong_thanh_toan {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #f6eee3;
+    padding: 24px;
+    border-radius: 10px;
+    margin: 25px 0;
+}
+
+.tong_thanh_toan span {
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.tong_thanh_toan strong {
+    font-size: 36px;
+    color: #b67c3d;
+}
+
+.nut_thanh_toan {
+    width: 100%;
+    padding: 20px;
+    background: #38291f;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.nut_thanh_toan:hover {
+    background: #b67c3d;
+}
+
+.quay_lai {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #a87845;
+}
+
+footer {
+    background: #38291f;
+    color: #e6d2bc;
+    text-align: center;
+    padding: 18px;
+}
+
+footer h2 {
+    color: #d8ae7c;
+    font-size: 23px;
+    margin: 0 0 8px;
+}
+
+footer p {
+    margin: 0;
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .bo_cuc_thanh_toan {
+        grid-template-columns: 1fr;
+    }
+
+    .tom_tat {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .hai_cot {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .the_thanh_toan {
+        padding: 20px;
+    }
+
+    .dau_trang {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .tien_trinh {
+        gap: 8px;
+        font-size: 13px;
+    }
+
+    .tien_trinh i {
+        width: 20px;
+    }
+}

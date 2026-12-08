@@ -255,10 +255,44 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // THANH TOAN SE DUOC KET NOI O BUOC TIEP THEO
+nutDatHang?.addEventListener("click", function () {
 
-    nutDatHang?.addEventListener("click", function () {
-        alert("Chức năng đặt hàng đang được hoàn thiện.");
+    const danhSach = layDanhSach().filter(dong =>
+        dong.querySelector(".chon_san_pham").checked
+    );
+
+    if (danhSach.length === 0) {
+        alert("Vui lòng chọn sản phẩm cần thanh toán.");
+        return;
+    }
+
+    const form = document.createElement("form");
+
+    form.method = "POST";
+    form.action = "../giao_dien_chinh/thanh_toan.php";
+
+    function themDuLieu(ten, giaTri) {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = ten;
+        input.value = giaTri;
+        form.appendChild(input);
+    }
+
+    danhSach.forEach(dong => {
+        themDuLieu("danh_sach[]", dong.dataset.ma);
     });
+
+    themDuLieu("ma_bao_mat", maBaoMat || "");
+
+    themDuLieu(
+        "ma_voucher",
+        document.getElementById("ma_voucher")?.value || ""
+    );
+
+    document.body.appendChild(form);
+    form.submit();
+});
 
     if (layDanhSach().length > 0) {
         tinhTongTien();

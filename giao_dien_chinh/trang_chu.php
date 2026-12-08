@@ -54,6 +54,8 @@ $danh_sach_thu_cung = [
 <link rel="stylesheet" href="/petshop/css/giao_dien.css">
 <link rel="stylesheet" href="/petshop/css/danh_muc.css">
 <link rel="stylesheet" href="/petshop/css/menu.css?v=1">
+<link rel="stylesheet"
+      href="/petshop/css/trang_chu_luxury.css?v=1">
 </head>
 
 <body>
@@ -606,6 +608,7 @@ $danh_sach_thu_cung = [
     </div>
 
 </footer>
+<script src="/petshop/js/menu_trang_chu.js?v=1"></script>
 
 </body>
 

@@ -1,0 +1,296 @@
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --mau-nau: #38291f;
+    --mau-kem: #f6f2ea;
+    --mau-vang: #b1814b;
+    --mau-vien: #e7ded0;
+}
+
+body {
+    margin: 0;
+    font-family: "Times New Roman", serif;
+    background: var(--mau-kem);
+    color: var(--mau-nau);
+}
+
+/* DAU TRANG */
+
+.dau_trang {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 7%;
+    background: linear-gradient(
+        120deg, #241b16, #503a2a
+    );
+}
+
+.logo {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #e6b77e;
+}
+
+.nhan_bao_mat {
+    color: #e6b77e;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+/* NOI DUNG */
+
+.noi_dung {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.tien_trinh {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    color: #998b7d;
+}
+
+.tien_trinh i {
+    width: 45px;
+    height: 1px;
+    background: #d8cbb9;
+}
+
+.tien_trinh .hien_tai {
+    color: var(--mau-vang);
+    font-weight: bold;
+}
+
+/* THE HOAN TAT */
+
+.the_hoan_tat {
+    background: #ffffff;
+    border: 1px solid var(--mau-vien);
+    border-radius: 22px;
+    padding: 40px 45px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(56, 41, 31, 0.07);
+}
+
+.bieu_tuong {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    margin: 0 auto 25px;
+    background: #edf4e9;
+    color: #52804c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    border: 1px solid #d4e5ce;
+    animation: xuat_hien 0.5s ease;
+}
+
+@keyframes xuat_hien {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.thuong_hieu {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--mau-vang);
+}
+
+.the_hoan_tat h1 {
+    font-size: 40px;
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+.loi_cam_on {
+    color: #8b7d70;
+    font-size: 18px;
+}
+
+.nhan_trang_thai {
+    display: inline-block;
+    background: #fff1d9;
+    color: #a8793c;
+    border-radius: 30px;
+    padding: 10px 20px;
+    margin: 10px 0 25px;
+}
+
+/* THONG TIN DON HANG */
+
+.thong_tin_don_hang {
+    background: #faf7f1;
+    border: 1px solid var(--mau-vien);
+    padding: 10px 25px;
+    border-radius: 14px;
+}
+
+.dong_thong_tin {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--mau-vien);
+}
+
+.dong_thong_tin:last-child {
+    border-bottom: none;
+}
+
+.dong_thong_tin span {
+    color: #8b7d70;
+    text-align: left;
+}
+
+.dong_thong_tin strong {
+    text-align: right;
+}
+
+.tong_tien strong {
+    font-size: 30px;
+    color: var(--mau-vang);
+}
+
+/* THONG BAO */
+
+.thong_bao {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    margin: 25px 0;
+    border: 1px solid var(--mau-vien);
+    border-radius: 12px;
+    text-align: left;
+}
+
+.bieu_tuong_xe {
+    font-size: 35px;
+}
+
+.thong_bao h3 {
+    margin: 0 0 8px;
+}
+
+.thong_bao p {
+    margin: 0;
+    line-height: 1.6;
+    color: #8b7d70;
+}
+
+/* CAC NUT CHUC NANG */
+
+.nut_mua_sam,
+.nut_trang_chu {
+    display: block;
+    padding: 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 12px;
+    transition: 0.25s;
+}
+
+.nut_mua_sam {
+    background: var(--mau-nau);
+    color: #ffffff;
+    font-size: 17px;
+}
+
+.nut_mua_sam:hover {
+    background: var(--mau-vang);
+}
+
+.nut_trang_chu {
+    border: 1px solid var(--mau-vien);
+    color: var(--mau-nau);
+}
+
+.nut_trang_chu:hover {
+    background: #f6f2ea;
+}
+
+/* CHAN TRANG */
+
+.chan_trang {
+    background: var(--mau-nau);
+    text-align: center;
+    color: #e6d6c2;
+    padding: 25px;
+}
+
+.chan_trang h2 {
+    color: #e6b77e;
+    margin: 0 0 10px;
+}
+
+.chan_trang p {
+    margin: 7px 0;
+}
+
+/* GIAO DIEN DIEN THOAI */
+
+@media (max-width: 600px) {
+
+    .the_hoan_tat {
+        padding: 25px 18px;
+    }
+
+    .the_hoan_tat h1 {
+        font-size: 30px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .nhan_bao_mat {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .tien_trinh {
+        font-size: 12px;
+        gap: 8px;
+    }
+
+    .tien_trinh i {
+        width: 15px;
+    }
+
+    .thong_tin_don_hang {
+        padding: 10px 15px;
+    }
+
+    .tong_tien strong {
+        font-size: 23px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bieu_tuong {
+        animation: none;
+    }
+}

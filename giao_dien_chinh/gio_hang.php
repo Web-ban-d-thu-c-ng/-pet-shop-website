@@ -311,10 +311,7 @@ $gio_hang = $truy_van->fetchAll();
 
 </footer>
 
-<script src="../js/gio_hang.js"></script>
-<script src="../js/voucher.js"></script>
-<script src="../js/gio_hang.js?v=203"></script>
-<script src="../js/voucher.js?v=203"></script>
-
+<script src="../js/gio_hang.js?v=303"></script>
+<script src="../js/voucher.js?v=303"></script>
 </body>
 </html>
