@@ -395,3 +395,31 @@ body {
         padding: 20px 12px;
     }
 }
+.san_pham_ngung_kinh_doanh {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 10px;
+}
+
+.nhan_ngung_kinh_doanh {
+    display: inline-block;
+    width: fit-content;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #fff0ed;
+    color: #bd5145;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.nut_san_pham_ngung {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd5ce;
+    border-radius: 8px;
+    background: #eeeeee;
+    color: #888888;
+    cursor: not-allowed;
+    font-size: 12px;
+}
