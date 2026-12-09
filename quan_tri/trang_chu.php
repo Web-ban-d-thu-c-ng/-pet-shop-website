@@ -3,6 +3,30 @@
 
 require_once __DIR__ . '/kiem_tra_quyen.php';
 
+
+/* =========================================
+   TEN VAI TRO HIEN THI
+========================================= */
+
+$ten_vai_tro_hien_thi = [
+
+    'admin' => 'Quản trị viên',
+    'quantri' => 'Quản trị viên',
+
+    'nhanvienkho' => 'Nhân viên kho',
+
+    'thungan' => 'Thu ngân',
+
+    'nhanvien' => 'Nhân viên',
+
+    'nhanvienhotro' => 'Nhân viên hỗ trợ'
+
+];
+
+$vai_tro_hien_thi = $ten_vai_tro_hien_thi[$vai_tro]
+    ?? 'Nhân viên';
+
+
 /* =========================================
    CAC HAM HO TRO
 ========================================= */
@@ -254,6 +278,40 @@ $menu_quan_tri = [
 
 ];
 
+
+/* =========================================
+   LOC MENU THEO QUYEN NHAN VIEN
+========================================= */
+
+$menu_quan_tri_hien_thi = [];
+
+foreach ($menu_quan_tri as $nhom => $danh_sach) {
+
+    $danh_sach_duoc_phep = array_filter(
+        $danh_sach,
+        function ($muc) use ($danh_sach_trang_duoc_phep) {
+
+            return in_array(
+                '*',
+                $danh_sach_trang_duoc_phep,
+                true
+            ) || in_array(
+                $muc[2],
+                $danh_sach_trang_duoc_phep,
+                true
+            );
+        }
+    );
+
+    if (!empty($danh_sach_duoc_phep)) {
+
+        $menu_quan_tri_hien_thi[$nhom] = $danh_sach_duoc_phep;
+
+    }
+
+}
+
+
 $the_thong_ke = [
 
     [
@@ -307,7 +365,7 @@ $the_thong_ke = [
     <title>Quản trị hệ thống | PET PLANET</title>
 
     <link rel="stylesheet"
-          href="../css/quan_tri.css?v=1">
+      href="/petshop/css/quan_tri.css?v=2">
 
 </head>
 
@@ -339,7 +397,7 @@ $the_thong_ke = [
 
     <div class="menu_quan_tri">
 
-        <?php foreach ($menu_quan_tri as $nhom => $danh_sach): ?>
+        <?php foreach ($menu_quan_tri_hien_thi as $nhom => $danh_sach): ?>
 
             <div class="ten_nhom_menu">
                 <?= hien_thi($nhom) ?>
@@ -494,7 +552,9 @@ $the_thong_ke = [
                         ) ?>
                     </strong>
 
-                    <small>Quản trị viên</small>
+                    <small>
+                        <?= hien_thi($vai_tro_hien_thi) ?>
+                    </small>
 
                 </div>
 
